@@ -1,0 +1,167 @@
+{
+  "name": "modern-extras",
+  "author": "zalew",
+  "version": "1.1.0",
+  "keywords": [
+    "pebble-plugin"
+  ],
+  "private": true,
+  "scripts": {},
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Modern extras",
+    "uuid": "8c6f2c40-5d1e-4c63-9b0a-2f4e7a1d9e11",
+    "projectType": "plugin",
+    "sdkVersion": "3",
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Cloud cover, air quality, space and aircraft data are looked up for where you are",
+        "required": true
+      },
+      {
+        "name": "Internet",
+        "reason": "Reads cloud cover and pressure from Open-Meteo",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "api.open-meteo.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Reads air quality from Open-Meteo",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "air-quality-api.open-meteo.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Reads the aurora Kp index from NOAA SWPC",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "services.swpc.noaa.gov"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Reads ISS orbit elements from CelesTrak",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "celestrak.org"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Reads aircraft near you from OpenSky",
+        "required": true,
+        "parameters": {
+          "domains": [
+            "opensky-network.org"
+          ]
+        }
+      }
+    ],
+    "plugin": {
+      "description": "Extra weather, air quality, space and aircraft data for the Modern, Eclipz and Digitz watchfaces.",
+      "script": "src/plugin/index.js",
+      "sources": [
+        {
+          "category": "weather",
+          "items": [
+            "atmosphere"
+          ],
+          "properties": {
+            "cloud_cover": [
+              "numericValue"
+            ],
+            "cloud_altitude": [
+              "numericValue"
+            ],
+            "dew_point": [
+              "numericValue"
+            ],
+            "pressure": [
+              "numericValue"
+            ],
+            "pressure_trend": [
+              "numericValue"
+            ],
+            "wmo_code": [
+              "numericValue"
+            ],
+            "hourly_cloud_cover": [
+              "series.numericValue"
+            ],
+            "hourly_wmo_code": [
+              "series.numericValue"
+            ],
+            "cloud_low": [
+              "numericValue"
+            ],
+            "cloud_mid": [
+              "numericValue"
+            ],
+            "cloud_high": [
+              "numericValue"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 900
+        },
+        {
+          "category": "weather",
+          "items": [
+            "air_quality"
+          ],
+          "properties": {
+            "aqi_us": [
+              "numericValue"
+            ],
+            "aqi_eu": [
+              "numericValue"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 1800
+        },
+        {
+          "category": "weather",
+          "items": [
+            "space"
+          ],
+          "properties": {
+            "aurora_kp": [
+              "numericValue"
+            ],
+            "iss_elements": [
+              "longText"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 3600
+        },
+        {
+          "category": "weather",
+          "items": [
+            "aircraft"
+          ],
+          "properties": {
+            "aircraft": [
+              "longText"
+            ],
+            "count": [
+              "numericValue"
+            ]
+          },
+          "suggestedRefreshIntervalSec": 60
+        }
+      ]
+    }
+  }
+}
