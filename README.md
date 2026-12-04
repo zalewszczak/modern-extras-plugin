@@ -14,6 +14,7 @@ Sources (all category `weather`):
 Needs the Location permission (the watchface has to hold it too). Install it from the Pebble app and keep it enabled;
 without it the watchfaces show `ERR` for the values that only this plugin delivers.
 
+Version 1.2.0: every failure is logged with its reason (visible in the plugin's log), errors carry a message, `space` asks NOAA and CelesTrak at the same time.
 Version 1.1.0: cloud layers, hourly series from yesterday, `aircraft` source.
 
 Build: `pebble build` (SDK 4.44+, pebble-tool 5.1+), sideload `build/*.pbw`.
